@@ -234,8 +234,8 @@ inline constexpr std::string_view kParcelDirty =
 
 ### 过关
 
-- [ ] 输出 `nearest=Charles|Tremont` 与 `distance_deg=...`。  
-- [ ] 阶段 8 再换算米制复核。
+- [x] 输出 `nearest=Charles|Tremont` 与 `distance_deg=...`。  
+- [x] 阶段 8 再换算米制复核。
 
 ---
 
