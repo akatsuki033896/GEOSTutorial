@@ -1,0 +1,71 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "17"
+      }
+    },
+    {
+      "name": "macos",
+      "displayName": "macOS",
+      "description": "Ninja；通过 Homebrew 等默认路径解析 GEOS，不包含 OSGeo4W 设置。",
+      "inherits": "base",
+      "generator": "Ninja",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "windows-osgeo4w",
+      "displayName": "Windows (OSGeo4W)",
+      "description": "MSVC + OSGeo4W 的 CMAKE_PREFIX_PATH；仅 host 为 Windows 时出现。",
+      "inherits": "base",
+      "generator": "Visual Studio 18 2026",
+      "architecture": {
+        "value": "x64",
+        "strategy": "set"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": {
+          "type": "PATH",
+          "value": "$penv{OSGEO4W_ROOT};C:/OSGeo4W"
+        }
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "macos",
+      "displayName": "macOS",
+      "configurePreset": "macos"
+    },
+    {
+      "name": "windows-osgeo4w-release",
+      "displayName": "Windows Release",
+      "configurePreset": "windows-osgeo4w",
+      "configuration": "Release"
+    },
+    {
+      "name": "windows-osgeo4w-debug",
+      "displayName": "Windows Debug",
+      "configurePreset": "windows-osgeo4w",
+      "configuration": "Debug"
+    }
+  ]
+}

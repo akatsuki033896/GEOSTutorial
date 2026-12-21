@@ -27,7 +27,7 @@ inline constexpr std::string_view kPublicGardenShell =
     "-71.07223116390759 42.35539119878293, -71.07224153144854 42.35536871477495, "
     "-71.0722406176303 42.35534552889099, -71.07066074956491 42.35213305495076))";
 
-// Public Garden 内湖 Lagoon（教学近似洞）
+// Public Garden lagoon (approximate hole for teaching).
 inline constexpr std::string_view kLagoonHole =
     "POLYGON((-71.07105 42.35355, -71.06955 42.35355, -71.06955 42.35455, "
     "-71.07105 42.35455, -71.07105 42.35355))";
