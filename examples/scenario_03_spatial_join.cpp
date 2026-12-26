@@ -7,6 +7,7 @@
 #include <geos/geom/GeometryFactory.h>
 #include <geos/io/WKTReader.h>
 #include <geos/geom/prep/PreparedGeometryFactory.h>
+#include <geos/geom/IntersectionMatrix.h>
 #include "scenario_wkt.hpp"
 
 int main() {
@@ -72,5 +73,8 @@ int main() {
     std::cout << "hits_prepared=" << hits_prepared << " prepared_ms=" << prepared_ms << '\n';
     std::cout << "hits_naive=" << hits_naive << " naive_ms=" << naive_ms << '\n';
 
+    auto geom_charlesSt = reader.read(boston::kCharlesSt.data());
+    auto matrix = geom_charlesSt->relate(geom_frogpond.get());
+    std::cout << "DE-9IM: " << matrix->toString() << '\n';
     return 0;
 }
