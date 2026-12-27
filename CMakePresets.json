@@ -17,7 +17,7 @@
     {
       "name": "macos",
       "displayName": "macOS",
-      "description": "Ninja；通过 Homebrew 等默认路径解析 GEOS，不包含 OSGeo4W 设置。",
+      "description": "Ninja: using Homebrew and default paths to resolve GEOS, without OSGeo4W settings.",
       "inherits": "base",
       "generator": "Ninja",
       "condition": {
@@ -27,9 +27,21 @@
       }
     },
     {
+      "name": "linux",
+      "displayName": "Linux",
+      "description": "Ninja: using system default paths to resolve GEOS (e.g. geos-devel on Fedora).",
+      "inherits": "base",
+      "generator": "Ninja",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
       "name": "windows-osgeo4w",
       "displayName": "Windows (OSGeo4W)",
-      "description": "MSVC + OSGeo4W 的 CMAKE_PREFIX_PATH；仅 host 为 Windows 时出现。",
+      "description": "MSVC + OSGeo4W's CMAKE_PREFIX_PATH.",
       "inherits": "base",
       "generator": "Visual Studio 18 2026",
       "architecture": {
@@ -54,6 +66,11 @@
       "name": "macos",
       "displayName": "macOS",
       "configurePreset": "macos"
+    },
+    {
+      "name": "linux",
+      "displayName": "Linux",
+      "configurePreset": "linux"
     },
     {
       "name": "windows-osgeo4w-release",
