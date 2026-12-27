@@ -258,8 +258,8 @@ inline constexpr std::string_view kParcelDirty =
 
 ### 过关
 
-- [ ] 日志含 `DE-9IM=T...` 一行。  
-- [ ] 能解释 `within(A,B)` 与 `contains(B,A)` 等价关系。
+- [x] 日志含 `DE-9IM=T...` 一行。  
+- [x] 能解释 `within(A,B)` 与 `contains(B,A)` 等价关系。
 
 ---
 
@@ -285,8 +285,8 @@ inline constexpr std::string_view kParcelDirty =
 
 ### 过关
 
-- [ ] `scenario_04_land_dispute.cpp` 打印五行指标。  
-- [ ] 说明：Common 与 Garden **官方面**在本教程中不相交，争议来自 **维护标段** 教学层。
+- [x] `scenario_04_land_dispute.cpp` 打印五行指标。  
+- [x] 说明：Common 与 Garden **官方面**在本教程中不相交，争议来自 **维护标段** 教学层。
 
 ---
 
